@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TopicContent, StudentProfile, UserProgress } from '../types';
 import { PracticeModal } from './PracticeModal';
 import { FinalQuizModal } from './FinalQuizModal';
@@ -22,6 +22,9 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { speakText } from '../utils/speech';
+import { AsenSvgMapModel } from './AsenSvgMapModel';
+import { ImageCarousel } from './ImageCarousel';
+import { AseanSortingGame } from './AseanSortingGame';
 
 interface Props {
   topic: TopicContent;
@@ -44,10 +47,31 @@ export const LessonView: React.FC<Props> = ({
   const [showFinalQuiz, setShowFinalQuiz] = useState(false);
   const [showFlashCards, setShowFlashCards] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<number | null>(0);
+  const [canvaGameScore, setCanvaGameScore] = useState<number | null>(null);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (data && (typeof data.score === 'number' || typeof data.points === 'number' || typeof data.canvaScore === 'number')) {
+          const sc = data.score ?? data.points ?? data.canvaScore;
+          setCanvaGameScore(sc);
+          soundManager.playCorrectSound();
+        }
+      } catch {
+        // ignore non-JSON messages
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
 
   const isLessonCompleted = progress.completedLessons.includes(topic.id);
   const quizRecord = progress.quizScores[topic.id];
-  const isQuizUnlocked = progress.unlockedQuizzes[topic.id] || isLessonCompleted || quizRecord?.passed;
+  const completedPracticeIds = progress.completedPracticeIds?.[topic.id] || [];
+  const allPracticesDone = topic.practiceExercises.every(ex => completedPracticeIds.includes(ex.id));
+
+  const isQuizUnlocked = (isLessonCompleted && allPracticesDone) || quizRecord?.passed;
 
   const handleMarkLessonComplete = () => {
     soundManager.playCorrectSound();
@@ -62,11 +86,22 @@ export const LessonView: React.FC<Props> = ({
     }
   };
 
-  const handlePracticeComplete = (score: number) => {
+  const handlePracticeComplete = (exerciseId: string | number, score: number) => {
     const updatedScores = { ...progress.practiceScores, [topic.id]: Math.max(progress.practiceScores[topic.id] || 0, score) };
+    const currentCompletedIds = progress.completedPracticeIds?.[topic.id] || [];
+    const updatedCompletedIds = currentCompletedIds.includes(exerciseId)
+      ? currentCompletedIds
+      : [...currentCompletedIds, exerciseId];
+    
+    const updatedCompletedMap = {
+      ...(progress.completedPracticeIds || {}),
+      [topic.id]: updatedCompletedIds
+    };
+
     onUpdateProgress({
       ...progress,
-      practiceScores: updatedScores
+      practiceScores: updatedScores,
+      completedPracticeIds: updatedCompletedMap
     });
   };
 
@@ -84,12 +119,24 @@ export const LessonView: React.FC<Props> = ({
 
   const handleReviewLessonForRetake = () => {
     soundManager.playClickSound();
-    const updatedUnlocked = { ...progress.unlockedQuizzes, [topic.id]: true };
+    
+    const updatedCompleted = progress.completedLessons.filter(id => id !== topic.id);
+    const updatedUnlocked = { ...progress.unlockedQuizzes, [topic.id]: false };
+    const updatedPracticeScores = { ...progress.practiceScores };
+    delete updatedPracticeScores[topic.id];
+    const updatedCompletedPracticeIds = { ...(progress.completedPracticeIds || {}) };
+    delete updatedCompletedPracticeIds[topic.id];
+
     onUpdateProgress({
       ...progress,
-      unlockedQuizzes: updatedUnlocked
+      completedLessons: updatedCompleted,
+      unlockedQuizzes: updatedUnlocked,
+      practiceScores: updatedPracticeScores,
+      completedPracticeIds: updatedCompletedPracticeIds
     });
-    setShowFinalQuiz(true);
+
+    setActiveSection(0);
+    setShowFinalQuiz(false);
   };
 
   const handleSpeakText = (text: string) => {
@@ -122,6 +169,16 @@ export const LessonView: React.FC<Props> = ({
           </span>
         </div>
       </div>
+
+      {quizRecord && !quizRecord.passed && !isQuizUnlocked && (
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 text-amber-900 dark:text-amber-200 text-xs sm:text-sm flex items-center gap-3 animate-fade-in">
+          <span className="text-2xl">⚠️</span>
+          <div>
+            <p className="font-bold">รีเซ็ตสถานะเพื่อเริ่มต้นเรียนรู้ใหม่:</p>
+            <p className="text-xs opacity-90 mt-0.5">เนื่องจากสอบไม่ผ่านเกณฑ์ ระบบได้รีเซ็ตสถานะการเรียนและแบบฝึกทักษะแล้ว กรุณาศึกษาบทเรียนทุกหัวข้อย่อยและทำแบบฝึกทักษะใหม่อีกครั้งเพื่อปลดล็อกแบบทดสอบ</p>
+          </div>
+        </div>
+      )}
 
       {/* Hero Header */}
       <div className="bg-gradient-to-r from-indigo-900 via-indigo-800 to-violet-900 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
@@ -241,12 +298,105 @@ export const LessonView: React.FC<Props> = ({
             </div>
 
             <div className="space-y-3">
+              {topic.sections[activeSection].imageUrl && (
+                <div className="my-4 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md bg-slate-900/5 dark:bg-slate-800 flex items-center justify-center p-2">
+                  <img
+                    src={topic.sections[activeSection].imageUrl}
+                    alt={topic.sections[activeSection].heading}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto max-h-[500px] object-contain"
+                  />
+                </div>
+              )}
+              {topic.sections[activeSection].imageUrls && topic.sections[activeSection].imageUrls.map((img, iIdx) => (
+                <div key={iIdx} className="my-4 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md bg-slate-900/5 dark:bg-slate-800 flex items-center justify-center p-2">
+                  <img
+                    src={img}
+                    alt={`${topic.sections[activeSection].heading} - ภาพที่ ${iIdx + 1}`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto max-h-[500px] object-contain"
+                  />
+                </div>
+              ))}
+              {topic.sections[activeSection].youtubeUrl && (
+                <div className="my-4 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md bg-slate-950 aspect-video w-full">
+                  <iframe
+                    src={topic.sections[activeSection].youtubeUrl}
+                    title="YouTube video player"
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              )}
               {topic.sections[activeSection].content.map((paragraph, pIdx) => (
                 <p key={pIdx} className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   {paragraph}
                 </p>
               ))}
             </div>
+
+            {topic.id === 1 && activeSection === 1 && <AseanSortingGame />}
+
+            {topic.id === 1 && activeSection === 2 && (
+              <div className="my-6 space-y-6">
+                <div className="p-4 bg-indigo-50 dark:bg-indigo-950/50 rounded-2xl border border-indigo-200">
+                  <h3 className="font-bold text-indigo-950 dark:text-indigo-200 text-base mb-1">
+                    📸 ภาพสไลด์อัตโนมัติวนลูป: ลักษณะภูมิประเทศ 4 เขต
+                  </h3>
+                  <p className="text-xs text-indigo-800 dark:text-indigo-300">
+                    ชมภาพตัวอย่างและศึกษาลักษณะภูมิประเทศทั้ง 4 เขตสำคัญของภูมิภาคเอเชียตะวันออกเฉียงใต้
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {[
+                    {
+                      title: "1. เขตที่ราบลุ่มน้ำ",
+                      desc: "เช่น ที่ราบลุ่มแม่น้ำโขงในกัมพูชาและลาว, ลุ่มแม่น้ำเจ้าพระยาในไทย เป็นเขตเกษตรกรรมหลัก",
+                      images: [
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOFs-aBDAFXSNF6IDdv7Ke-vrOr1iQXygjtJqAyadsxUf6_q-fIyEKHVE&s=10",
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqaRoe714sJu4eAkknOoDYLcewlb0IycVenKdnC2sVZCHQ77Tg4-ulvVY&s=10",
+                        "https://image.bangkokbiznews.com/uploads/images/md/2025/05/M5iRv8ATsYiqTC9L3fVA.webp"
+                      ]
+                    },
+                    {
+                      title: "2. ชายฝั่งทะเล คาบสมุทร เกาะ และหมู่เกาะ",
+                      desc: "เช่น ชายฝั่งทะเลอันดามัน อ่าวไทย เกาะสุมาตรา และทะเลฟิลิปปินส์",
+                      images: [
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaUmT-y8inlmHA9hyMXPZxxQSHX1RMRovdbWvcT4bVUyD6I52O2DiYi0cy&s=10",
+                        "https://www.tnnthailand.com/static/2025/f3a045a1-454c-4507-9205-56b81a4b0ebb.webp",
+                        "https://upload.wikimedia.org/wikipedia/commons/6/61/Philippine_Sea_location.jpg?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=original"
+                      ]
+                    },
+                    {
+                      title: "3. เขตที่ราบสูง",
+                      desc: "เช่น ที่ราบสูงตะวันออกของเมียนมา แหล่งทรัพยากรป่าไม้และอัญมณีมีค่า",
+                      images: [
+                        "https://f.ptcdn.info/619/085/000/m1ksp1vmi1Fr8IB1i7o-o.jpg",
+                        "https://scontent.fbkk7-2.fna.fbcdn.net/v/t39.30808-6/936168790_29873345488928327_3944706198668515312_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeErHz_aGzZZJ73L6bJ5zetnA4Qa6wZbTPsDhBrrBltM-24bybtR9Bsp-l9SY5J1mqBgXytLHBY1mAPNhancRVy6&_nc_ohc=JC6Km-W6TNkQ7kNvwGU68Bz&_nc_oc=Adr6Tx-tTyFEBmlFxQeMW_xe85k7FsQaWBBFwcdXBXoT7iL7O35Nv2VYWpZlrnH32u8&_nc_zt=23&_nc_ht=scontent.fbkk7-2.fna&_nc_gid=0YdQHYjBubo9_xjKfKvcXQ&_nc_ss=7b3a8&oh=00_AQUeYf_L-Ed7467Buga928R_mABpjIP6umElkFIo3pOzGQ&oe=6B2A78C5"
+                      ]
+                    },
+                    {
+                      title: "4. เขตทิวเขา",
+                      desc: "มีทั้งภูเขาขนาดไม่สูงและทิวเขาใหญ่จากการเคลื่อนตัวของเปลือกโลก มีภูเขาไฟและแผ่นดินไหว",
+                      images: [
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSBPcck6-NNl1cPn9ux3JZSyGafUfWVo2LdQCTyiIx0kvBQt-_0A3QXyOF&s=10",
+                        "https://us-fbcloud.net/hottopic/data/1159/1159073.xx7ef188bd0.1.3.webp",
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJPUqpjcLJvnLXBLy5cTIV9REjH3cGPYQRNswoAoEzdDUWPXahZ91M9C8&s=10",
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-pTA98LQMv9v5uFQ0ziPIx1dbBsP8HlqKg4S4nSahs2V5msrwqC-Eylh5&s=10"
+                      ]
+                    }
+                  ].map((zone, zIdx) => (
+                    <div key={zIdx} className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                      <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm">{zone.title}</h4>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">{zone.desc}</p>
+                      <ImageCarousel images={zone.images} title={zone.title} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {topic.sections[activeSection].keyPoints && (
               <div className="mt-6 p-5 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-2xl border border-indigo-100 space-y-2.5">
@@ -413,7 +563,13 @@ export const LessonView: React.FC<Props> = ({
             ) : (
               <div className="p-3 rounded-2xl bg-slate-50 border text-xs text-slate-500 flex items-center gap-2">
                 {isQuizUnlocked ? <Unlock className="w-4 h-4 text-emerald-500" /> : <Lock className="w-4 h-4 text-amber-500" />}
-                <span>{isQuizUnlocked ? 'ปลดล็อกแบบทดสอบแล้ว' : 'อ่านบทเรียนให้จบเพื่อปลดล็อกแบบทดสอบ'}</span>
+                <span>
+                  {isQuizUnlocked 
+                    ? 'ปลดล็อกแบบทดสอบแล้ว' 
+                    : !isLessonCompleted 
+                    ? 'อ่านบทเรียนให้จบเพื่อปลดล็อก' 
+                    : 'ทำแบบฝึกทักษะให้ครบทุกข้อก่อนปลดล็อก'}
+                </span>
               </div>
             )}
           </div>
@@ -442,7 +598,7 @@ export const LessonView: React.FC<Props> = ({
           profile={profile}
           isOpen={activePracticeIndex !== null}
           onClose={() => setActivePracticeIndex(null)}
-          onComplete={handlePracticeComplete}
+          onComplete={(score) => handlePracticeComplete(topic.practiceExercises[activePracticeIndex].id, score)}
         />
       )}
 

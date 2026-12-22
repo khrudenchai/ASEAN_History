@@ -56,6 +56,8 @@ export interface TopicContent {
     content: string[];
     keyPoints?: string[];
     imageUrl?: string;
+    imageUrls?: string[];
+    youtubeUrl?: string;
   }[];
   flashCards: FlashCard[];
   thinkingQuestion: ThinkingQuestion;
@@ -67,6 +69,7 @@ export interface UserProgress {
   profile: StudentProfile;
   completedLessons: number[];
   practiceScores: Record<number, number>;
+  completedPracticeIds?: Record<number, (string | number)[]>;
   quizScores: Record<number, { score: number; total: number; passed: boolean; timestamp: string }>;
   unlockedQuizzes: Record<number, boolean>;
 }

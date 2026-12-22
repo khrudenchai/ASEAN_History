@@ -15,6 +15,8 @@ export const COURSE_TOPICS: TopicContent[] = [
     sections: [
       {
         heading: "1.1 ทำเลที่ตั้งและอาณาเขตทางภูมิศาสตร์",
+        imageUrl: "https://fq.lnwfile.com/_/fq/_raw/7n/ud/fg.jpg",
+        youtubeUrl: "https://www.youtube.com/embed/7CtfEI7AnAQ?start=0&end=164",
         content: [
           "ภูมิภาคเอเชียตะวันออกเฉียงใต้ตั้งอยู่ระหว่างละติจูด 10°S ถึง 28°N และลองจิจูด 92°E ถึง 141°E มีประชากรกว่า 670 ล้านคน มีความอุดมสมบูรณ์ด้วยทรัพยากรธรรมชาติ อุณหภูมิเหมาะสม ไม่ร้อนจัดหรือหนาวจัดจนเกินไป",
           "อาณาเขตติดต่อ:",
@@ -30,6 +32,7 @@ export const COURSE_TOPICS: TopicContent[] = [
       },
       {
         heading: "1.2 การแบ่งขอบเขตพื้นที่ 11 ประเทศ",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1inHOoOLs2BZ9U3VqIDOOFbpnHtUFzLKFw7QdLwXToZxAs8cmRPizpYE&s=10",
         content: [
           "ประเทศในภูมิภาคเอเชียตะวันออกเฉียงใต้ประกอบด้วย 11 ประเทศ แบ่งพื้นที่ออกเป็น 2 ส่วนหลัก:",
           "1. ประเทศที่ตั้งอยู่บนภาคพื้นแผ่นดินใหญ่ (Mainland): ได้แก่ เมียนมา ไทย ลาว เวียดนาม กัมพูชา และมาเลเซีย (ตะวันตก)",
@@ -81,9 +84,24 @@ export const COURSE_TOPICS: TopicContent[] = [
     practiceExercises: [
       {
         id: "p1_1",
+        type: "quiz",
+        title: "ทดสอบความเข้าใจ: ทำเลที่ตั้งและอาณาเขต",
+        instruction: "เลือกคำตอบที่ถูกต้องที่สุดเกี่ยวกับทำเลที่ตั้งและอาณาเขตติดต่อของภูมิภาค",
+        question: "ภูมิภาคเอเชียตะวันออกเฉียงใต้มีอาณาเขตติดต่อทางทิศเหนือกับประเทศใด?",
+        options: [
+          "ประเทศอินเดีย",
+          "สาธารณรัฐประชาชนจีน",
+          "ประเทศญี่ปุ่น",
+          "ประเทศออสเตรเลีย"
+        ],
+        correctAnswer: 1,
+        explanation: "ทิศเหนือของภูมิภาคเอเชียตะวันออกเฉียงใต้ติดต่อกับสาธารณรัฐประชาชนจีน"
+      },
+      {
+        id: "p1_2",
         type: "matching",
-        title: "จับคู่ประเทศกับกลุ่มพื้นที่",
-        instruction: "จับคู่ประเทศให้ถูกต้องว่าเป็นแผ่นดินใหญ่หรือเกาะ/หมู่เกาะ",
+        title: "จับคู่ประเทศกับกลุ่มพื้นที่ 11 ประเทศ",
+        instruction: "จับคู่ประเทศให้ถูกต้องว่าเป็นภาคพื้นแผ่นดินใหญ่หรือเกาะ/หมู่เกาะ",
         pairs: [
           { term: "ประเทศไทย", definition: "ภาคพื้นแผ่นดินใหญ่" },
           { term: "ประเทศอินโดนีเซีย", definition: "เกาะและหมู่เกาะ" },
@@ -92,23 +110,28 @@ export const COURSE_TOPICS: TopicContent[] = [
         ]
       },
       {
-        id: "p1_2",
-        type: "true_false",
-        title: "แบบฝึกหัด ถูก หรือ ผิด",
-        instruction: "พิจารณาข้อความว่าถูกต้องหรือไม่",
-        question: "ลมมรสุมตะวันตกเฉียงใต้พัดผ่านในช่วงเดือนพฤษภาคมถึงตุลาคม ทำให้เกิดฝนตกชุกในภูมิภาค",
-        correctAnswer: true,
-        explanation: "ถูกต้อง ลมมรสุมตะวันตกเฉียงใต้พัดจากมหาสมุทรอินเดียเข้าสู่ภูมิภาคทำให้เกิดฤดูฝน"
+        id: "p1_3",
+        type: "quiz",
+        title: "ทดสอบความเข้าใจ: ลักษณะภูมิประเทศ 4 เขต",
+        instruction: "เลือกคำตอบที่ถูกต้องเกี่ยวกับลักษณะภูมิประเทศ",
+        question: "เขตภูมิประเทศใดที่เป็นแหล่งเกษตรกรรมและแหล่งปลูกข้าวที่สำคัญที่สุดของภูมิภาค?",
+        options: [
+          "เขตทิวเขา",
+          "เขตที่ราบสูง",
+          "เขตที่ราบลุ่มน้ำ",
+          "เขตชายฝั่งทะเล"
+        ],
+        correctAnswer: 2,
+        explanation: "เขตที่ราบลุ่มน้ำ เช่น ลุ่มแม่น้ำโขงและเจ้าพระยา เป็นเขตเกษตรกรรมหลัก"
       },
       {
-        id: "p1_3",
-        type: "fill_blank",
-        title: "เติมคำในช่องว่าง",
-        instruction: "เติมคำตอบที่ถูกต้องลงในช่องว่าง",
-        sentence: "ประเทศในภูมิภาคเอเชียตะวันออกเฉียงใต้แบ่งพื้นที่ออกเป็น 2 ส่วน คือ ภาคพื้นแผ่นดินใหญ่ และ _____",
-        blanks: [
-          { id: 1, answer: "เกาะหรือหมู่เกาะ", options: ["เกาะหรือหมู่เกาะ", "ทวีปยุโรป", "ขั้วโลกใต้", "ทะเลทราย"] }
-        ]
+        id: "p1_4",
+        type: "true_false",
+        title: "แบบฝึกหัด ถูก หรือ ผิด: สภาพภูมิอากาศ",
+        instruction: "พิจารณาข้อความว่าถูกต้องหรือไม่",
+        question: "ลมมรสุมตะวันตกเฉียงใต้พัดผ่านในช่วงเดือนพฤษภาคมถึงตุลาคม ทำให้เกิดฤดูฝนและฝนตกชุกในภูมิภาค",
+        correctAnswer: true,
+        explanation: "ถูกต้อง ลมมรสุมตะวันตกเฉียงใต้พัดพาความชุ่มชื้นจากมหาสมุทรอินเดียเข้าสู่ภูมิภาคทำให้เกิดฤดูฝน"
       }
     ],
     finalQuiz: [
@@ -138,6 +161,7 @@ export const COURSE_TOPICS: TopicContent[] = [
     sections: [
       {
         heading: "2.1 ทำเลชุมทางการค้าและการรับอารยธรรม",
+        youtubeUrl: "https://www.youtube.com/embed/WNNNtf2kUu4",
         content: [
           "ทำเลที่ตั้งอยู่ระหว่างอินเดียกับจีนทำให้ภูมิภาคนี้เป็นชุมทางการค้าตั้งแต่สมัยโบราณ เป็นจุดแวะพักเรือสำเภาเพื่อรอเปลี่ยนฤดูลมมรสุม",
           "พ่อค้าต่างชาติต่างเข้ามาตั้งหลักแหล่ง แต่งงานกับชาวพื้นเมือง นำสินค้ามีค่า (เครื่องเทศ ของป่า อัญมณี) มาแลกเปลี่ยน ส่งผลให้เกิดการรับอารยธรรมจากภายนอก เช่น อินเดีย จีน อิสลาม และตะวันตก"
@@ -149,8 +173,9 @@ export const COURSE_TOPICS: TopicContent[] = [
       },
       {
         heading: "2.2 ผลต่อพัฒนาการด้านการเมือง การเศรษฐกิจ และสังคม",
+        imageUrl: "https://scontent.fbkk5-7.fna.fbcdn.net/v/t39.30808-6/937566979_29918334964429379_7045013390526578040_n.jpg?stp=dst-jpg_tt6&cstp=mx1491x1055&ctp=s1491x1055&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFRAMbIGKB62KV5yFdBsl5iTjgm8h1VX3ZOOCbyHVVfdjtVWKoqRrqi9y9kP0oeorNsgLB2yiN_n3-_v-bYJ_e0&_nc_ohc=qNi_cTb1Cu4Q7kNvwEfAQyU&_nc_oc=AdoxmwLYG4LJ0dv-xcSeyPDVxplbAT7xw37IKeCo0VG4F_FxK7f7dQujeMvhNTW-l2g&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_gid=P0maB4LdTiTSp38VCLrqrw&_nc_ss=7b3a8&oh=00_AQVsnPZwmzBufRmXjf6PB3DS4NV6AtjsFWb5hKkfDio43w&oe=6B2FBCFA",
         content: [
-          "• ด้านการเมือง: รับแนวคิดผู้ปกครองจากอินเดีย (สมมติเทพ ธรรมราชา) จีน (จักรพรรดิ การสอบจอหงส์) และอิสลาม (สุลต่าน) ต่อมาในยุคจักรวรรดินิยมชาติตะวันตกเข้ามาล่าอาณานิคม และผ่านพ้นยุคสงครามเย็น",
+          "• ด้านการเมือง: รับแนวคิดผู้ปกครองจากอินเดีย (สมมติเทพ ธรรมราชา) จีน (จักรพรรดิ การสอบจอหงวน) และอิสลาม (สุลต่าน) ต่อมาในยุคจักรวรรดินิยมชาติตะวันตกเข้ามาล่าอาณานิคม และผ่านพ้นยุคสงครามเย็น",
           "• ด้านเศรษฐกิจ: จากเศรษฐกิจยังชีพสู่การเป็นศูนย์กลางการค้าสินค้าเกษตร (ข้าว ยางพารา ดีบุก) และพัฒนาสู่อุตสาหกรรมและการค้าเสรีในปัจจุบัน",
           "• ด้านสังคมและวัฒนธรรม: การผสมผสานความเชื่อดั้งเดิม (นับถือผี ธรรมชาติ) เข้ากับศาสนาพราหมณ์-ฮินดู พระพุทธศาสนา ศาสนาอิสลาม และคริสต์ศาสนา เกิดมรดกทางศิลปวัฒนธรรมและสถาปัตยกรรมอันทรงคุณค่า"
         ],
@@ -158,7 +183,7 @@ export const COURSE_TOPICS: TopicContent[] = [
           "ที่ตั้งและภูมิศาสตร์เป็นรากฐานกำหนดวิถีชีวิตและการพัฒนาของทุกประเทศ",
           "การปรับตัวท่ามกลางความเปลี่ยนแปลงระดับโลกคือจุดแข็งของภูมิภาค"
         ]
-      }
+      },
     ],
     flashCards: [
       { front: "ชุมทางการค้าโบราณ", back: "ตั้งอยู่ระหว่างอินเดียกับจีน เป็นจุดแวะพักเรือสำเภาหลบลมมรสุม", category: "เศรษฐกิจ" },
@@ -189,13 +214,33 @@ export const COURSE_TOPICS: TopicContent[] = [
         explanation: "ทำให้เป็นชุมทางการค้าและจุดแวะพักเรือสำเภาที่มีการแลกเปลี่ยนวัฒนธรรม"
       },
       {
-        id: 2,
+        id: "p2_2",
         type: "true_false",
         title: "แบบฝึกหัด ถูก หรือ ผิด",
         instruction: "พิจารณาข้อความว่าถูกต้องหรือไม่",
         question: "แนวคิดการปกครองแบบ 'สมมติเทพ' และ 'ธรรมราชา' ได้รับอิทธิพลมาจากอารยธรรมอินเดีย",
         correctAnswer: true,
         explanation: "ถูกต้อง ได้รับอิทธิพลผ่านทางศาสนาพราหมณ์-ฮินดูและพระพุทธศาสนา"
+      },
+      {
+        id: "p2_fill_1",
+        type: "fill_blank",
+        title: "กิจกรรมเติมคำ: ทำเลชุมทางการค้าโบราณ",
+        instruction: "เติมคำตอบที่ถูกต้องลงในช่องว่าง",
+        sentence: "ทำเลที่ตั้งของภูมิภาคเอเชียตะวันออกเฉียงใต้ซึ่งอยู่ระหว่างอินเดียกับจีน ทำให้เป็นชุมทางการค้า และเป็นจุดแวะพักเรือสำเภาเพื่อรอเปลี่ยนฤดู _____",
+        blanks: [
+          { id: 1, answer: "ลมมรสุม", options: ["ลมมรสุม", "พายุเฮอริเคน", "หิมะตก", "แผ่นดินไหว"] }
+        ]
+      },
+      {
+        id: "p2_fill_2",
+        type: "fill_blank",
+        title: "กิจกรรมเติมคำ: เมืองท่าและการแลกเปลี่ยนอารยธรรม",
+        instruction: "เติมคำตอบที่ถูกต้องลงในช่องว่าง",
+        sentence: "การค้าขายและแลกเปลี่ยนกับพ่อค้าต่างชาติส่งผลให้เกิดการก่อตั้งเมืองท่าสำคัญ เช่น เมืองท่าอยุธยา มะละกา และ _____",
+        blanks: [
+          { id: 1, answer: "ปาเล็มบัง", options: ["ปาเล็มบัง", "ลอนดอน", "ปารีส", "โตเกียว"] }
+        ]
       }
     ],
     finalQuiz: [
@@ -225,6 +270,10 @@ export const COURSE_TOPICS: TopicContent[] = [
     sections: [
       {
         heading: "3.1 พัฒนาการการเมืองและการตกเป็นอาณานิคม",
+        imageUrls: [
+          "https://scontent.fbkk5-3.fna.fbcdn.net/v/t39.30808-6/938410930_29918421757754033_3416484387162240564_n.jpg?stp=dst-jpg_tt6&cstp=mx1491x1055&ctp=s1491x1055&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeF2w8qjwEeUS6wQIwfQQxm-P8GdmL0XRAo_wZ2YvRdECgu3rzznQVcG1BI9fSyfankCwHjzBoC_YbaPaqrXR2VE&_nc_ohc=fG3MVQVbJlcQ7kNvwE86W-O&_nc_oc=Ado2RlSSj95ZFwHQV8RQ-RNjNkJ8pah7RzU6pKo74AF2u2Z0R5ZYAzu3lVQVMec2WmY&_nc_zt=23&_nc_ht=scontent.fbkk5-3.fna&_nc_gid=Yc-KiauXXRsvtSvM7gqoFA&_nc_ss=7b3a8&oh=00_AQXuqcUKBLcsZh-H_krCSuQYczsVqJaDCdQzh7GLruHB2g&oe=6B2FA728",
+          "https://scontent.fbkk5-8.fna.fbcdn.net/v/t39.30808-6/980482591_29918462341083308_404550030446518637_n.jpg?stp=dst-jpg_tt6&cstp=mx1672x941&ctp=s1672x941&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFp9yhJcWP4a9canR0c2nnQZsj6GbnKALFmyPoZucoAscFo2j2bpND3xNNz6QH0Jg0kCcrStWFPYqAMTEKV4hRD&_nc_ohc=pHd3G3Vnv3oQ7kNvwGutv0D&_nc_oc=AdoGAFKCI4j9Vyb9NCqEefA01lyRAOm1Lsi1LzJM8vMSIsBEmP0Ac1MZSzdh4leFWlk&_nc_zt=23&_nc_ht=scontent.fbkk5-8.fna&_nc_gid=8AiCkOqBGjEQ-kNvvsPrWA&_nc_ss=7b3a8&oh=00_AQXo6t6gnN6_Y6dy0Wp6lXiSi3wmmODBTBQYyWyXZpS5dA&oe=6B2FB6F2"
+        ],
         content: [
           "ในอดีตอาณาจักรโบราณต่างๆ มีพัฒนาการทางการเมืองจากรัฐขนาดเล็กสู่จักรวรรดิ (เช่น ศรีวิชัย มัชปาหิต ขอม ล้านนา สุโขทัย อยุธยา ตองอู)",
           "พุทธศตวรรษที่ 24 ชาติตะวันตกเข้ามาล่าอาณานิคม: อังกฤษ (พม่า มาเลเซีย สิงคโปร์ บรูไน), ฝรั่งเศส (เวียดนาม ลาว กัมพูชา), ฮอลแลนด์ (อินโดนีเซีย), สเปน/สหรัฐ (ฟิลิปปินส์), โปรตุเกส (ติมอร์-เลสเต) ยกเว้น 'ไทย' ที่รักษาเอกราชไว้ได้ด้วยพระปรีชาสามารถ"
@@ -236,6 +285,7 @@ export const COURSE_TOPICS: TopicContent[] = [
       },
       {
         heading: "3.2 รูปแบบการปกครองในปัจจุบัน 4 ระบอบ",
+        imageUrl: "https://scontent.fbkk6-1.fna.fbcdn.net/v/t39.30808-6/938709392_29918518451077697_9034397854595391025_n.jpg?stp=dst-jpg_tt6&cstp=mx1672x941&ctp=s1672x941&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeH3xbHCHoL9jVuZdhBdyDFZNEFok_kdKgc0QWiT-R0qB2X4nzVF0nDLP4iOpqFhq38wQNryKpdZYlARknYvXq7Z&_nc_ohc=jyi2lwquuK0Q7kNvwEB5gIa&_nc_oc=AdqkJH_FGXRWU_McOdVB4PkSXy6ZQfdpsR3mdaRzQMA3unhlmDlx21tmfwRRlAj-Xe0&_nc_zt=23&_nc_ht=scontent.fbkk6-1.fna&_nc_gid=VHbEwnADeeC_kwuTMsjLlw&_nc_ss=7b3a8&oh=00_AQU3kKj1ArG3cdKIAruP0vAviN4rjBQtcSOQ0htP3LkLnA&oe=6B2FAA8B",
         content: [
           "ปัจจุบันประเทศในภูมิภาคแบ่งออกเป็น 4 ระบอบการปกครองหลัก:",
           "1. ประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข: ไทย, กัมพูชา, มาเลเซีย",
